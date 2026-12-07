@@ -27,9 +27,17 @@ Push to `itsasilhan/CookingUP`, branch `main`. In repository Settings → Pages 
 
 The private owner dashboard shows profile count, intake/shortlist/choice counts, median decision seconds, shortlist success, short-result count, recipe reports, and 7-day return for cohorts with a full 7-day observation window. No sample traffic is logged. It does not claim a safety audit from report counts, and does not display raw allergy profiles. Unique landing visitors are **not yet collected**. Setup duration measures time on the form and is approximate; server session timestamps govern K1.
 
-## Launch status / checks still required
+## Deployment status (7 December 2026)
 
-Until an authorized Supabase project is connected, backend SQL and browser auth integration cannot be verified end to end. Verify migration execution and RLS on the real project before opening registration to participants. Check SMTP delivery. Content needs human verification. Real API timing and KPIs need real usage. Do not represent the sample preview as a completed production service.
+Live site: https://itsasilhan.github.io/CookingUP/. GitHub Actions builds and publishes the `main` branch. The production Supabase project is connected; the browser contains only its public client key. The Site URL points to the GitHub Pages address.
+
+Both migrations and all ten sample recipes have been applied. RLS is enabled on all five application tables. The transactional SQL checks in `tests/backend.sql` passed on the deployed database: profile isolation, non-owner analytics denial, allergy/dislike/time filtering, optional peanut exclusion, latest-profile revalidation and idempotent recipe decisions. Test fixtures were rolled back. Anonymous direct recipe and analytics requests are denied.
+
+The owner's email confirmation and signed-in analytics page were verified in the live browser. Owner access was assigned to the confirmed account through administrative SQL; public clients cannot assign administrators. Counts currently reflect actual activity, with no fabricated visits or outcomes.
+
+Public email registration still needs a custom SMTP sender. The default Supabase sender is limited to project team addresses. Password-reset delivery and a second real-user browser journey still need verification after SMTP is configured. Never publish SMTP credentials, account passwords or secret/service-role keys.
+
+All ten recipes remain unverified. Personalized search therefore currently has no published recipes; the explicitly labelled sample experience works at `#/find?sample=1`. Two human reviewers must check the ingredient lists, optional toppings, allergen tags, cooking instructions and time before publishing recipes. Recipe checks and sign-off are documented in `supabase/RECIPE_REVIEW.md`. Measured KPIs need real participant usage; landing visitor analytics are not collected.
 
 Food photographs are illustrative Unsplash assets; pictured garnishes may differ from recipe ingredient lists. The app makes no medical safety guarantee. No advertising trackers are included.
 
