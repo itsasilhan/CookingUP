@@ -35,7 +35,9 @@ Both migrations and all ten sample recipes have been applied. RLS is enabled on 
 
 The owner's email confirmation and signed-in analytics page were verified in the live browser. Owner access was assigned to the confirmed account through administrative SQL; public clients cannot assign administrators. Counts currently reflect actual activity, with no fabricated visits or outcomes.
 
-Public email registration still needs a custom SMTP sender. The default Supabase sender is limited to project team addresses. Password-reset delivery and a second real-user browser journey still need verification after SMTP is configured. Never publish SMTP credentials, account passwords or secret/service-role keys.
+Custom Gmail SMTP is enabled. After correcting the SMTP username and configuring a Google app password, the owner confirmed successful delivery and account confirmation for a second email address outside the Supabase team. SMTP credentials remain in Supabase and are not included in this repository.
+
+The password-recovery callback is registered before authentication initialization, so a recovery redirect opens the new-password form. An isolated browser test reproduced the previous landing-page redirect and verified the fix on the published site using a synthetic session with intercepted backend requests. Actual password-reset email delivery and password submission still require an end-to-end check. Never publish SMTP credentials, account passwords or secret/service-role keys.
 
 All ten recipes remain unverified. Personalized search therefore currently has no published recipes; the explicitly labelled sample experience works at `#/find?sample=1`. Two human reviewers must check the ingredient lists, optional toppings, allergen tags, cooking instructions and time before publishing recipes. Recipe checks and sign-off are documented in `supabase/RECIPE_REVIEW.md`. Measured KPIs need real participant usage; landing visitor analytics are not collected.
 
