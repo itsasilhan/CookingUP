@@ -1,4 +1,7 @@
 begin;
+-- Isolate the filter fixtures without changing the published catalog outside
+-- this transaction. ROLLBACK below restores every existing recipe status.
+update public.recipes set verified=false;
 insert into auth.users(id,email,aud,role) values
 ('00000000-0000-4000-8000-000000000001','cookingup-qa-1@example.invalid','authenticated','authenticated'),
 ('00000000-0000-4000-8000-000000000002','cookingup-qa-2@example.invalid','authenticated','authenticated');
